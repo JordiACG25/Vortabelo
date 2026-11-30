@@ -404,7 +404,7 @@
 <header>
   <div class="title-wrap">
     <h1>Vortabelo</h1>
-    <div class="subtitle">Taga defio - 2026-11-29</div>
+    <div class="subtitle">Taga defio - 2026-11-30</div>
   </div>
   <div class="header-actions">
     <button class="icon-btn" onclick="toggleModal('user-modal')" title="Uzanto">👤</button>
@@ -421,7 +421,7 @@
 <div class="rank-container">
   <div class="rank-meta">
     <span id="user-rank">Novulo</span>
-    <span id="score-text">0 / 159 pt</span>
+    <span id="score-text">0 / 330 pt</span>
   </div>
   <div class="progress-bar">
     <div id="progress-fill" class="progress-fill"></div>
@@ -468,7 +468,7 @@
 
 <div class="section-card">
   <div class="card-title">
-    <span>Trovitaj vortoj (<span id="found-count">0</span>/26)</span>
+    <span>Trovitaj vortoj (<span id="found-count">0</span>/61)</span>
     <button class="action-btn btn-secondary" style="font-size:0.75rem; padding:3px 8px;" onclick="shareResults()">Kopii</button>
   </div>
   <div id="words-list"></div>
@@ -523,15 +523,15 @@
 </div>
 
 <script>
-  const gameDate = '2026-11-29';
+  const gameDate = '2026-11-30';
   const centerLetter = 'j';
-  let outerLetters = ["r", "p", "e", "n", "o", "ĝ"];
-  const solutions = new Set(["jen", "jene", "jeno", "jenoj", "jenojn", "jenon", "nenje", "nenjen", "neoj", "neojn", "oroj", "orojn", "peroj", "perojn", "poroj", "porojn", "prenoj", "prenojn", "preĝeje", "preĝejen", "preĝejo", "preĝejoj", "preĝejojn", "preĝejon", "prooj", "proojn"]);
-  const solutionsList = ["jen", "jene", "jeno", "jenoj", "jenojn", "jenon", "nenje", "nenjen", "neoj", "neojn", "oroj", "orojn", "peroj", "perojn", "poroj", "porojn", "prenoj", "prenojn", "preĝeje", "preĝejen", "preĝejo", "preĝejoj", "preĝejojn", "preĝejon", "prooj", "proojn"];
-  const dict = {"jen": "", "jene": "", "jeno": "", "jenoj": "", "jenojn": "", "jenon": "", "nenje": "", "nenjen": "", "neoj": "", "neojn": "", "oroj": "", "orojn": "", "peroj": "", "perojn": "", "poroj": "", "porojn": "", "prenoj": "", "prenojn": "", "preĝeje": "", "preĝejen": "", "preĝejo": "", "preĝejoj": "", "preĝejojn": "", "preĝejon": "", "prooj": "", "proojn": ""};
-  const hintsMatrix = {"J": {"3": 1, "4": 2, "5": 2, "6": 1, "7": 0, "8": 0, "9": 0}, "N": {"3": 0, "4": 1, "5": 2, "6": 1, "7": 0, "8": 0, "9": 0}, "O": {"3": 0, "4": 1, "5": 1, "6": 0, "7": 0, "8": 0, "9": 0}, "P": {"3": 0, "4": 0, "5": 3, "6": 4, "7": 3, "8": 3, "9": 1}};
-  const lengthsList = [3, 4, 5, 6, 7, 8, 9];
-  const maxScore = 159;
+  let outerLetters = ["r", "o", "a", "n", "h", "m"];
+  const solutions = new Set(["amaj", "amajn", "amoj", "amoja", "amojaj", "amojajn", "amojan", "amojn", "homaj", "homajn", "homaraj", "homarajn", "homaroj", "homarojn", "homoj", "homojn", "horaj", "horajn", "horoj", "horojn", "jam", "jama", "jamaj", "jamajn", "jaman", "jamo", "jamoj", "jamojn", "jamon", "jara", "jaraj", "jarajn", "jaran", "jaro", "jaroj", "jarojn", "jaron", "johano", "johanoj", "johanojn", "johanon", "maja", "majaj", "majajn", "majan", "majo", "majoj", "majojn", "majon", "mamoj", "manoj", "maraj", "marajn", "maroj", "marojn", "nomaj", "nomajn", "nomoj", "nomojn", "oroj", "orojn"]);
+  const solutionsList = ["amaj", "amajn", "amoj", "amoja", "amojaj", "amojajn", "amojan", "amojn", "homaj", "homajn", "homaraj", "homarajn", "homaroj", "homarojn", "homoj", "homojn", "horaj", "horajn", "horoj", "horojn", "jam", "jama", "jamaj", "jamajn", "jaman", "jamo", "jamoj", "jamojn", "jamon", "jara", "jaraj", "jarajn", "jaran", "jaro", "jaroj", "jarojn", "jaron", "johano", "johanoj", "johanojn", "johanon", "maja", "majaj", "majajn", "majan", "majo", "majoj", "majojn", "majon", "mamoj", "manoj", "maraj", "marajn", "maroj", "marojn", "nomaj", "nomajn", "nomoj", "nomojn", "oroj", "orojn"];
+  const dict = {"amaj": "", "amajn": "", "amoj": "", "amoja": "", "amojaj": "", "amojajn": "", "amojan": "", "amojn": "", "homaj": "", "homajn": "", "homaraj": "", "homarajn": "", "homaroj": "", "homarojn": "", "homoj": "", "homojn": "", "horaj": "", "horajn": "", "horoj": "", "horojn": "", "jam": "", "jama": "", "jamaj": "", "jamajn": "", "jaman": "", "jamo": "", "jamoj": "", "jamojn": "", "jamon": "", "jara": "", "jaraj": "", "jarajn": "", "jaran": "", "jaro": "", "jaroj": "", "jarojn": "", "jaron": "", "johano": "", "johanoj": "", "johanojn": "", "johanon": "", "maja": "", "majaj": "", "majajn": "", "majan": "", "majo": "", "majoj": "", "majojn": "", "majon": "", "mamoj": "", "manoj": "", "maraj": "", "marajn": "", "maroj": "", "marojn": "", "nomaj": "", "nomajn": "", "nomoj": "", "nomojn": "", "oroj": "", "orojn": ""};
+  const hintsMatrix = {"A": {"3": 0, "4": 2, "5": 3, "6": 2, "7": 1, "8": 0}, "H": {"3": 0, "4": 0, "5": 4, "6": 4, "7": 2, "8": 2}, "J": {"3": 1, "4": 4, "5": 8, "6": 5, "7": 2, "8": 1}, "M": {"3": 0, "4": 2, "5": 8, "6": 4, "7": 0, "8": 0}, "N": {"3": 0, "4": 0, "5": 2, "6": 2, "7": 0, "8": 0}, "O": {"3": 0, "4": 1, "5": 1, "6": 0, "7": 0, "8": 0}};
+  const lengthsList = [3, 4, 5, 6, 7, 8];
+  const maxScore = 330;
   const totalTutis = 2;
   
   let currentInput = "";
