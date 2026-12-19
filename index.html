@@ -404,7 +404,7 @@
 <header>
   <div class="title-wrap">
     <h1>Vortabelo</h1>
-    <div class="subtitle">Taga defio - 2026-12-18</div>
+    <div class="subtitle">Taga defio - 2026-12-19</div>
   </div>
   <div class="header-actions">
     <button class="icon-btn" onclick="toggleModal('user-modal')" title="Uzanto">👤</button>
@@ -421,7 +421,7 @@
 <div class="rank-container">
   <div class="rank-meta">
     <span id="user-rank">Novulo</span>
-    <span id="score-text">0 / 276 pt</span>
+    <span id="score-text">0 / 266 pt</span>
   </div>
   <div class="progress-bar">
     <div id="progress-fill" class="progress-fill"></div>
@@ -468,7 +468,7 @@
 
 <div class="section-card">
   <div class="card-title">
-    <span>Trovitaj vortoj (<span id="found-count">0</span>/50)</span>
+    <span>Trovitaj vortoj (<span id="found-count">0</span>/61)</span>
     <button class="action-btn btn-secondary" style="font-size:0.75rem; padding:3px 8px;" onclick="shareResults()">Kopii</button>
   </div>
   <div id="words-list"></div>
@@ -523,15 +523,15 @@
 </div>
 
 <script>
-  const gameDate = '2026-12-18';
-  const centerLetter = 'j';
-  let outerLetters = ["a", "n", "s", "o", "e", "c"];
-  const solutions = new Set(["jen", "jena", "jenaj", "jenajn", "jenan", "jene", "jeno", "jenoj", "jenojn", "jenon", "jes", "jesa", "jesaj", "jesajn", "jesan", "jese", "jesen", "jeso", "jesoj", "jesojn", "jeson", "neaj", "neajn", "nenje", "nenjen", "neoj", "neojn", "sanaj", "sanajn", "sanecaj", "sanecajn", "sanecoj", "sanecojn", "saneja", "sanejaj", "sanejajn", "sanejan", "saneje", "sanejen", "sanejo", "sanejoj", "sanejojn", "sanejon", "sanoj", "sanojn", "senaj", "senajn", "senoj", "senojn", "sonoj"]);
-  const solutionsList = ["jen", "jena", "jenaj", "jenajn", "jenan", "jene", "jeno", "jenoj", "jenojn", "jenon", "jes", "jesa", "jesaj", "jesajn", "jesan", "jese", "jesen", "jeso", "jesoj", "jesojn", "jeson", "neaj", "neajn", "nenje", "nenjen", "neoj", "neojn", "sanaj", "sanajn", "sanecaj", "sanecajn", "sanecoj", "sanecojn", "saneja", "sanejaj", "sanejajn", "sanejan", "saneje", "sanejen", "sanejo", "sanejoj", "sanejojn", "sanejon", "sanoj", "sanojn", "senaj", "senajn", "senoj", "senojn", "sonoj"];
-  const dict = {"jen": "", "jena": "", "jenaj": "", "jenajn": "", "jenan": "", "jene": "", "jeno": "", "jenoj": "", "jenojn": "", "jenon": "", "jes": "", "jesa": "", "jesaj": "", "jesajn": "", "jesan": "", "jese": "", "jesen": "", "jeso": "", "jesoj": "", "jesojn": "", "jeson": "", "neaj": "", "neajn": "", "nenje": "", "nenjen": "", "neoj": "", "neojn": "", "sanaj": "", "sanajn": "", "sanecaj": "", "sanecajn": "", "sanecoj": "", "sanecojn": "", "saneja": "", "sanejaj": "", "sanejajn": "", "sanejan": "", "saneje": "", "sanejen": "", "sanejo": "", "sanejoj": "", "sanejojn": "", "sanejon": "", "sanoj": "", "sanojn": "", "senaj": "", "senajn": "", "senoj": "", "senojn": "", "sonoj": ""};
-  const hintsMatrix = {"J": {"3": 2, "4": 6, "5": 9, "6": 4, "7": 0, "8": 0}, "N": {"3": 0, "4": 2, "5": 3, "6": 1, "7": 0, "8": 0}, "S": {"3": 0, "4": 0, "5": 5, "6": 7, "7": 7, "8": 4}};
-  const lengthsList = [3, 4, 5, 6, 7, 8];
-  const maxScore = 276;
+  const gameDate = '2026-12-19';
+  const centerLetter = 't';
+  let outerLetters = ["e", "p", "n", "i", "r", "a"];
+  const solutions = new Set(["arta", "artan", "enirante", "eniranten", "parta", "partan", "parte", "parten", "parti", "patra", "patran", "patrara", "patraran", "patrare", "patraren", "patre", "patren", "patri", "patrina", "patrinan", "patrine", "patrinen", "peta", "petan", "pete", "peten", "peti", "preta", "pretan", "prete", "preten", "preti", "tea", "tean", "tee", "teen", "tei", "tera", "teran", "tere", "teren", "teri", "tia", "tian", "tie", "tien", "tra", "traa", "traan", "trae", "trai", "tre", "trea", "trean", "tree", "trei", "tri", "tria", "trian", "trie", "trii"]);
+  const solutionsList = ["arta", "artan", "enirante", "eniranten", "parta", "partan", "parte", "parten", "parti", "patra", "patran", "patrara", "patraran", "patrare", "patraren", "patre", "patren", "patri", "patrina", "patrinan", "patrine", "patrinen", "peta", "petan", "pete", "peten", "peti", "preta", "pretan", "prete", "preten", "preti", "tea", "tean", "tee", "teen", "tei", "tera", "teran", "tere", "teren", "teri", "tia", "tian", "tie", "tien", "tra", "traa", "traan", "trae", "trai", "tre", "trea", "trean", "tree", "trei", "tri", "tria", "trian", "trie", "trii"];
+  const dict = {"arta": "", "artan": "", "enirante": "", "eniranten": "", "parta": "", "partan": "", "parte": "", "parten": "", "parti": "", "patra": "", "patran": "", "patrara": "", "patraran": "", "patrare": "", "patraren": "", "patre": "", "patren": "", "patri": "", "patrina": "", "patrinan": "", "patrine": "", "patrinen": "", "peta": "", "petan": "", "pete": "", "peten": "", "peti": "", "preta": "", "pretan": "", "prete": "", "preten": "", "preti": "", "tea": "", "tean": "", "tee": "", "teen": "", "tei": "", "tera": "", "teran": "", "tere": "", "teren": "", "teri": "", "tia": "", "tian": "", "tie": "", "tien": "", "tra": "", "traa": "", "traan": "", "trae": "", "trai": "", "tre": "", "trea": "", "trean": "", "tree": "", "trei": "", "tri": "", "tria": "", "trian": "", "trie": "", "trii": ""};
+  const hintsMatrix = {"A": {"3": 0, "4": 1, "5": 1, "6": 0, "7": 0, "8": 0, "9": 0}, "E": {"3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 1, "9": 1}, "P": {"3": 0, "4": 3, "5": 11, "6": 6, "7": 4, "8": 4, "9": 0}, "T": {"3": 8, "4": 16, "5": 5, "6": 0, "7": 0, "8": 0, "9": 0}};
+  const lengthsList = [3, 4, 5, 6, 7, 8, 9];
+  const maxScore = 266;
   const totalTutis = 2;
   
   let currentInput = "";
