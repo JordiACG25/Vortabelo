@@ -404,7 +404,7 @@
 <header>
   <div class="title-wrap">
     <h1>Vortabelo</h1>
-    <div class="subtitle">Taga defio - 2026-12-22</div>
+    <div class="subtitle">Taga defio - 2026-12-23</div>
   </div>
   <div class="header-actions">
     <button class="icon-btn" onclick="toggleModal('user-modal')" title="Uzanto">👤</button>
@@ -421,7 +421,7 @@
 <div class="rank-container">
   <div class="rank-meta">
     <span id="user-rank">Novulo</span>
-    <span id="score-text">0 / 535 pt</span>
+    <span id="score-text">0 / 232 pt</span>
   </div>
   <div class="progress-bar">
     <div id="progress-fill" class="progress-fill"></div>
@@ -468,7 +468,7 @@
 
 <div class="section-card">
   <div class="card-title">
-    <span>Trovitaj vortoj (<span id="found-count">0</span>/100)</span>
+    <span>Trovitaj vortoj (<span id="found-count">0</span>/36)</span>
     <button class="action-btn btn-secondary" style="font-size:0.75rem; padding:3px 8px;" onclick="shareResults()">Kopii</button>
   </div>
   <div id="words-list"></div>
@@ -477,7 +477,7 @@
 <div class="section-card">
   <div class="card-title">
     <span>Spuroj & Pangeromoj</span>
-    <span id="tuti-counter" style="font-size:0.8rem; color:var(--primary);">0/3 tutis</span>
+    <span id="tuti-counter" style="font-size:0.8rem; color:var(--primary);">0/4 tutis</span>
   </div>
   <div id="hints-table-container"></div>
 </div>
@@ -523,16 +523,16 @@
 </div>
 
 <script>
-  const gameDate = '2026-12-22';
-  const centerLetter = 'n';
-  let outerLetters = ["e", "o", "a", "t", "j", "m"];
-  const solutions = new Set(["amajn", "aman", "amen", "amojajn", "amojan", "amojn", "amon", "anneto", "annetoj", "annetojn", "anneton", "atento", "atentoj", "atentojn", "atenton", "jamajn", "jaman", "jamojn", "jamon", "jen", "jena", "jenaj", "jenajn", "jenan", "jene", "jeno", "jenoj", "jenojn", "jenon", "majajn", "majan", "majen", "majojn", "majon", "manetojn", "manoj", "manon", "matena", "matenaj", "matenajn", "matenan", "matene", "matenen", "mateno", "matenoj", "matenojn", "matenon", "memajn", "meman", "memen", "memojn", "memon", "metajn", "metan", "meten", "metojn", "meton", "momento", "momentoj", "momentojn", "momenton", "monta", "montaj", "montajn", "montan", "monte", "monten", "monto", "montoj", "montojn", "monton", "ne", "nea", "neaj", "neajn", "nean", "nee", "neen", "nenje", "nenjen", "neo", "neoj", "neojn", "neon", "noma", "nomaj", "nomajn", "noman", "nome", "nomen", "nomo", "nomoj", "nomojn", "nomon", "tamen", "teajn", "tean", "teen", "teojn", "teon"]);
-  const solutionsList = ["amajn", "aman", "amen", "amojajn", "amojan", "amojn", "amon", "anneto", "annetoj", "annetojn", "anneton", "atento", "atentoj", "atentojn", "atenton", "jamajn", "jaman", "jamojn", "jamon", "jen", "jena", "jenaj", "jenajn", "jenan", "jene", "jeno", "jenoj", "jenojn", "jenon", "majajn", "majan", "majen", "majojn", "majon", "manetojn", "manoj", "manon", "matena", "matenaj", "matenajn", "matenan", "matene", "matenen", "mateno", "matenoj", "matenojn", "matenon", "memajn", "meman", "memen", "memojn", "memon", "metajn", "metan", "meten", "metojn", "meton", "momento", "momentoj", "momentojn", "momenton", "monta", "montaj", "montajn", "montan", "monte", "monten", "monto", "montoj", "montojn", "monton", "ne", "nea", "neaj", "neajn", "nean", "nee", "neen", "nenje", "nenjen", "neo", "neoj", "neojn", "neon", "noma", "nomaj", "nomajn", "noman", "nome", "nomen", "nomo", "nomoj", "nomojn", "nomon", "tamen", "teajn", "tean", "teen", "teojn", "teon"];
-  const dict = {"amajn": "", "aman": "", "amen": "", "amojajn": "", "amojan": "", "amojn": "", "amon": "", "anneto": "", "annetoj": "", "annetojn": "", "anneton": "", "atento": "", "atentoj": "", "atentojn": "", "atenton": "", "jamajn": "", "jaman": "", "jamojn": "", "jamon": "", "jen": "", "jena": "", "jenaj": "", "jenajn": "", "jenan": "", "jene": "", "jeno": "", "jenoj": "", "jenojn": "", "jenon": "", "majajn": "", "majan": "", "majen": "", "majojn": "", "majon": "", "manetojn": "", "manoj": "", "manon": "", "matena": "", "matenaj": "", "matenajn": "", "matenan": "", "matene": "", "matenen": "", "mateno": "", "matenoj": "", "matenojn": "", "matenon": "", "memajn": "", "meman": "", "memen": "", "memojn": "", "memon": "", "metajn": "", "metan": "", "meten": "", "metojn": "", "meton": "", "momento": "", "momentoj": "", "momentojn": "", "momenton": "", "monta": "", "montaj": "", "montajn": "", "montan": "", "monte": "", "monten": "", "monto": "", "montoj": "", "montojn": "", "monton": "", "ne": "", "nea": "", "neaj": "", "neajn": "", "nean": "", "nee": "", "neen": "", "nenje": "", "nenjen": "", "neo": "", "neoj": "", "neojn": "", "neon": "", "noma": "", "nomaj": "", "nomajn": "", "noman": "", "nome": "", "nomen": "", "nomo": "", "nomoj": "", "nomojn": "", "nomon": "", "tamen": "", "teajn": "", "tean": "", "teen": "", "teojn": "", "teon": ""};
-  const hintsMatrix = {"A": {"2": 0, "3": 0, "4": 3, "5": 2, "6": 3, "7": 5, "8": 2, "9": 0}, "J": {"2": 0, "3": 1, "4": 3, "5": 6, "6": 4, "7": 0, "8": 0, "9": 0}, "M": {"2": 0, "3": 0, "4": 0, "5": 14, "6": 14, "7": 8, "8": 5, "9": 1}, "N": {"2": 1, "3": 3, "4": 8, "5": 8, "6": 3, "7": 0, "8": 0, "9": 0}, "T": {"2": 0, "3": 0, "4": 3, "5": 3, "6": 0, "7": 0, "8": 0, "9": 0}};
-  const lengthsList = [2, 3, 4, 5, 6, 7, 8, 9];
-  const maxScore = 535;
-  const totalTutis = 3;
+  const gameDate = '2026-12-23';
+  const centerLetter = 't';
+  let outerLetters = ["s", "e", "a", "n", "d", "i"];
+  const solutions = new Set(["atendante", "atendanten", "atendi", "esta", "estan", "estanta", "estantan", "estasinda", "estasindan", "estastia", "estastian", "este", "esten", "esti", "sanista", "sanistan", "saniste", "sanisten", "senta", "sentan", "sente", "senten", "senti", "sinteni", "tea", "tean", "tee", "teen", "tei", "tia", "tian", "tie", "tien", "ties", "tiesidanta", "tiesidantan"]);
+  const solutionsList = ["atendante", "atendanten", "atendi", "esta", "estan", "estanta", "estantan", "estasinda", "estasindan", "estastia", "estastian", "este", "esten", "esti", "sanista", "sanistan", "saniste", "sanisten", "senta", "sentan", "sente", "senten", "senti", "sinteni", "tea", "tean", "tee", "teen", "tei", "tia", "tian", "tie", "tien", "ties", "tiesidanta", "tiesidantan"];
+  const dict = {"atendante": "", "atendanten": "", "atendi": "", "esta": "", "estan": "", "estanta": "", "estantan": "", "estasinda": "", "estasindan": "", "estastia": "", "estastian": "", "este": "", "esten": "", "esti": "", "sanista": "", "sanistan": "", "saniste": "", "sanisten": "", "senta": "", "sentan": "", "sente": "", "senten": "", "senti": "", "sinteni": "", "tea": "", "tean": "", "tee": "", "teen": "", "tei": "", "tia": "", "tian": "", "tie": "", "tien": "", "ties": "", "tiesidanta": "", "tiesidantan": ""};
+  const hintsMatrix = {"A": {"3": 0, "4": 0, "5": 0, "6": 1, "7": 0, "8": 0, "9": 1, "10": 1, "11": 0}, "E": {"3": 0, "4": 3, "5": 2, "6": 0, "7": 1, "8": 2, "9": 2, "10": 1, "11": 0}, "S": {"3": 0, "4": 0, "5": 3, "6": 2, "7": 3, "8": 2, "9": 0, "10": 0, "11": 0}, "T": {"3": 5, "4": 5, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 1, "11": 1}};
+  const lengthsList = [3, 4, 5, 6, 7, 8, 9, 10, 11];
+  const maxScore = 232;
+  const totalTutis = 4;
   
   let currentInput = "";
   let foundWords = new Set();
