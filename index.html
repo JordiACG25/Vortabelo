@@ -404,7 +404,7 @@
 <header>
   <div class="title-wrap">
     <h1>Vortabelo</h1>
-    <div class="subtitle">Taga defio - 2026-12-25</div>
+    <div class="subtitle">Taga defio - 2026-12-26</div>
   </div>
   <div class="header-actions">
     <button class="icon-btn" onclick="toggleModal('user-modal')" title="Uzanto">👤</button>
@@ -421,7 +421,7 @@
 <div class="rank-container">
   <div class="rank-meta">
     <span id="user-rank">Novulo</span>
-    <span id="score-text">0 / 202 pt</span>
+    <span id="score-text">0 / 367 pt</span>
   </div>
   <div class="progress-bar">
     <div id="progress-fill" class="progress-fill"></div>
@@ -468,7 +468,7 @@
 
 <div class="section-card">
   <div class="card-title">
-    <span>Trovitaj vortoj (<span id="found-count">0</span>/36)</span>
+    <span>Trovitaj vortoj (<span id="found-count">0</span>/61)</span>
     <button class="action-btn btn-secondary" style="font-size:0.75rem; padding:3px 8px;" onclick="shareResults()">Kopii</button>
   </div>
   <div id="words-list"></div>
@@ -477,7 +477,7 @@
 <div class="section-card">
   <div class="card-title">
     <span>Spuroj & Pangeromoj</span>
-    <span id="tuti-counter" style="font-size:0.8rem; color:var(--primary);">0/1 tutis</span>
+    <span id="tuti-counter" style="font-size:0.8rem; color:var(--primary);">0/3 tutis</span>
   </div>
   <div id="hints-table-container"></div>
 </div>
@@ -523,16 +523,16 @@
 </div>
 
 <script>
-  const gameDate = '2026-12-25';
+  const gameDate = '2026-12-26';
   const centerLetter = 'a';
-  let outerLetters = ["h", "n", "e", "j", "l", "p"];
-  const solutions = new Set(["ella", "ellaj", "ellajn", "ellan", "helpa", "helpaj", "helpajn", "helpan", "jena", "jenaj", "jenajn", "jenan", "jenpala", "jenpalaj", "jenpalajn", "jenpalan", "nea", "neaj", "neajn", "nean", "pana", "panaj", "panajn", "panan", "pane", "paneja", "panejaj", "panejajn", "panejan", "paneje", "panejen", "panen", "plena", "plenaj", "plenajn", "plenan"]);
-  const solutionsList = ["ella", "ellaj", "ellajn", "ellan", "helpa", "helpaj", "helpajn", "helpan", "jena", "jenaj", "jenajn", "jenan", "jenpala", "jenpalaj", "jenpalajn", "jenpalan", "nea", "neaj", "neajn", "nean", "pana", "panaj", "panajn", "panan", "pane", "paneja", "panejaj", "panejajn", "panejan", "paneje", "panejen", "panen", "plena", "plenaj", "plenajn", "plenan"];
-  const dict = {"ella": "", "ellaj": "", "ellajn": "", "ellan": "", "helpa": "", "helpaj": "", "helpajn": "", "helpan": "", "jena": "", "jenaj": "", "jenajn": "", "jenan": "", "jenpala": "", "jenpalaj": "", "jenpalajn": "", "jenpalan": "", "nea": "", "neaj": "", "neajn": "", "nean": "", "pana": "", "panaj": "", "panajn": "", "panan": "", "pane": "", "paneja": "", "panejaj": "", "panejajn": "", "panejan": "", "paneje": "", "panejen": "", "panen": "", "plena": "", "plenaj": "", "plenajn": "", "plenan": ""};
-  const hintsMatrix = {"E": {"3": 0, "4": 1, "5": 2, "6": 1, "7": 0, "8": 0, "9": 0}, "H": {"3": 0, "4": 0, "5": 1, "6": 2, "7": 1, "8": 0, "9": 0}, "J": {"3": 0, "4": 1, "5": 2, "6": 1, "7": 1, "8": 2, "9": 1}, "N": {"3": 1, "4": 2, "5": 1, "6": 0, "7": 0, "8": 0, "9": 0}, "P": {"3": 0, "4": 2, "5": 4, "6": 5, "7": 4, "8": 1, "9": 0}};
+  let outerLetters = ["r", "b", "n", "o", "l", "e"];
+  const solutions = new Set(["aera", "aeran", "aere", "aeren", "aero", "aeron", "arabo", "arabon", "arba", "arban", "arbaro", "arbaron", "arbe", "arben", "arbo", "arbon", "balo", "balon", "baronon", "bela", "belan", "belara", "belaran", "belare", "belaren", "belaro", "belaron", "bona", "bonan", "bonara", "bonaran", "bonare", "bonaren", "bonaro", "bonaron", "ebla", "eblan", "ella", "ellan", "laarbo", "laarbon", "labora", "laboran", "laborara", "laboraran", "laborare", "laboraren", "laboraro", "laboraron", "labore", "laboren", "laboro", "laboron", "lernara", "lernaran", "lernare", "lernaren", "lernaro", "lernaron", "nea", "nean"]);
+  const solutionsList = ["aera", "aeran", "aere", "aeren", "aero", "aeron", "arabo", "arabon", "arba", "arban", "arbaro", "arbaron", "arbe", "arben", "arbo", "arbon", "balo", "balon", "baronon", "bela", "belan", "belara", "belaran", "belare", "belaren", "belaro", "belaron", "bona", "bonan", "bonara", "bonaran", "bonare", "bonaren", "bonaro", "bonaron", "ebla", "eblan", "ella", "ellan", "laarbo", "laarbon", "labora", "laboran", "laborara", "laboraran", "laborare", "laboraren", "laboraro", "laboraron", "labore", "laboren", "laboro", "laboron", "lernara", "lernaran", "lernare", "lernaren", "lernaro", "lernaron", "nea", "nean"];
+  const dict = {"aera": "", "aeran": "", "aere": "", "aeren": "", "aero": "", "aeron": "", "arabo": "", "arabon": "", "arba": "", "arban": "", "arbaro": "", "arbaron": "", "arbe": "", "arben": "", "arbo": "", "arbon": "", "balo": "", "balon": "", "baronon": "", "bela": "", "belan": "", "belara": "", "belaran": "", "belare": "", "belaren": "", "belaro": "", "belaron": "", "bona": "", "bonan": "", "bonara": "", "bonaran": "", "bonare": "", "bonaren": "", "bonaro": "", "bonaron": "", "ebla": "", "eblan": "", "ella": "", "ellan": "", "laarbo": "", "laarbon": "", "labora": "", "laboran": "", "laborara": "", "laboraran": "", "laborare": "", "laboraren": "", "laboraro": "", "laboraron": "", "labore": "", "laboren": "", "laboro": "", "laboron": "", "lernara": "", "lernaran": "", "lernare": "", "lernaren": "", "lernaro": "", "lernaron": "", "nea": "", "nean": ""};
+  const hintsMatrix = {"A": {"3": 0, "4": 6, "5": 7, "6": 2, "7": 1, "8": 0, "9": 0}, "B": {"3": 0, "4": 3, "5": 3, "6": 6, "7": 7, "8": 0, "9": 0}, "E": {"3": 0, "4": 2, "5": 2, "6": 0, "7": 0, "8": 0, "9": 0}, "L": {"3": 0, "4": 0, "5": 0, "6": 4, "7": 7, "8": 6, "9": 3}, "N": {"3": 1, "4": 1, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0}};
   const lengthsList = [3, 4, 5, 6, 7, 8, 9];
-  const maxScore = 202;
-  const totalTutis = 1;
+  const maxScore = 367;
+  const totalTutis = 3;
   
   let currentInput = "";
   let foundWords = new Set();
