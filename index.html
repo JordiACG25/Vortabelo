@@ -404,7 +404,7 @@
 <header>
   <div class="title-wrap">
     <h1>Vortabelo</h1>
-    <div class="subtitle">Taga defio - 2026-12-29</div>
+    <div class="subtitle">Taga defio - 2026-12-30</div>
   </div>
   <div class="header-actions">
     <button class="icon-btn" onclick="toggleModal('user-modal')" title="Uzanto">👤</button>
@@ -421,7 +421,7 @@
 <div class="rank-container">
   <div class="rank-meta">
     <span id="user-rank">Novulo</span>
-    <span id="score-text">0 / 249 pt</span>
+    <span id="score-text">0 / 150 pt</span>
   </div>
   <div class="progress-bar">
     <div id="progress-fill" class="progress-fill"></div>
@@ -468,7 +468,7 @@
 
 <div class="section-card">
   <div class="card-title">
-    <span>Trovitaj vortoj (<span id="found-count">0</span>/49)</span>
+    <span>Trovitaj vortoj (<span id="found-count">0</span>/27)</span>
     <button class="action-btn btn-secondary" style="font-size:0.75rem; padding:3px 8px;" onclick="shareResults()">Kopii</button>
   </div>
   <div id="words-list"></div>
@@ -523,15 +523,15 @@
 </div>
 
 <script>
-  const gameDate = '2026-12-29';
-  const centerLetter = 'o';
-  let outerLetters = ["j", "t", "i", "n", "m", "u"];
-  const solutions = new Set(["iom", "ion", "junio", "junioj", "juniojn", "junion", "juno", "junoj", "junojn", "junon", "minio", "minioj", "miniojn", "minion", "minuto", "minutoj", "minutojn", "minuton", "monti", "monto", "montoj", "montojn", "monton", "nomi", "nomo", "nomoj", "nomojn", "nomon", "nuno", "nunoj", "nunojn", "nunon", "timo", "timoj", "timojn", "timon", "tio", "tioj", "tiojn", "tiom", "tion", "tujo", "tujoj", "tujojn", "tujon", "unuo", "unuoj", "unuojn", "unuon"]);
-  const solutionsList = ["iom", "ion", "junio", "junioj", "juniojn", "junion", "juno", "junoj", "junojn", "junon", "minio", "minioj", "miniojn", "minion", "minuto", "minutoj", "minutojn", "minuton", "monti", "monto", "montoj", "montojn", "monton", "nomi", "nomo", "nomoj", "nomojn", "nomon", "nuno", "nunoj", "nunojn", "nunon", "timo", "timoj", "timojn", "timon", "tio", "tioj", "tiojn", "tiom", "tion", "tujo", "tujoj", "tujojn", "tujon", "unuo", "unuoj", "unuojn", "unuon"];
-  const dict = {"iom": "", "ion": "", "junio": "", "junioj": "", "juniojn": "", "junion": "", "juno": "", "junoj": "", "junojn": "", "junon": "", "minio": "", "minioj": "", "miniojn": "", "minion": "", "minuto": "", "minutoj": "", "minutojn": "", "minuton": "", "monti": "", "monto": "", "montoj": "", "montojn": "", "monton": "", "nomi": "", "nomo": "", "nomoj": "", "nomojn": "", "nomon": "", "nuno": "", "nunoj": "", "nunojn": "", "nunon": "", "timo": "", "timoj": "", "timojn": "", "timon": "", "tio": "", "tioj": "", "tiojn": "", "tiom": "", "tion": "", "tujo": "", "tujoj": "", "tujojn": "", "tujon": "", "unuo": "", "unuoj": "", "unuojn": "", "unuon": ""};
-  const hintsMatrix = {"I": {"3": 2, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0}, "J": {"3": 0, "4": 1, "5": 3, "6": 3, "7": 1, "8": 0}, "M": {"3": 0, "4": 0, "5": 3, "6": 5, "7": 4, "8": 1}, "N": {"3": 0, "4": 3, "5": 4, "6": 2, "7": 0, "8": 0}, "T": {"3": 1, "4": 5, "5": 5, "6": 2, "7": 0, "8": 0}, "U": {"3": 0, "4": 1, "5": 2, "6": 1, "7": 0, "8": 0}};
-  const lengthsList = [3, 4, 5, 6, 7, 8];
-  const maxScore = 249;
+  const gameDate = '2026-12-30';
+  const centerLetter = 'n';
+  let outerLetters = ["a", "r", "t", "f", "c", "e"];
+  const solutions = new Set(["aeran", "aeren", "artan", "cent", "certan", "certen", "certene", "certenen", "faran", "faren", "fratan", "frataran", "frataren", "fratecan", "fratecen", "fraten", "ne", "nea", "nean", "nee", "neen", "tean", "teen", "teran", "teren", "traan", "trean"]);
+  const solutionsList = ["aeran", "aeren", "artan", "cent", "certan", "certen", "certene", "certenen", "faran", "faren", "fratan", "frataran", "frataren", "fratecan", "fratecen", "fraten", "ne", "nea", "nean", "nee", "neen", "tean", "teen", "teran", "teren", "traan", "trean"];
+  const dict = {"aeran": "", "aeren": "", "artan": "", "cent": "", "certan": "", "certen": "", "certene": "", "certenen": "", "faran": "", "faren": "", "fratan": "", "frataran": "", "frataren": "", "fratecan": "", "fratecen": "", "fraten": "", "ne": "", "nea": "", "nean": "", "nee": "", "neen": "", "tean": "", "teen": "", "teran": "", "teren": "", "traan": "", "trean": ""};
+  const hintsMatrix = {"A": {"2": 0, "3": 0, "4": 0, "5": 3, "6": 0, "7": 0, "8": 0}, "C": {"2": 0, "3": 0, "4": 1, "5": 0, "6": 2, "7": 1, "8": 1}, "F": {"2": 0, "3": 0, "4": 0, "5": 2, "6": 2, "7": 0, "8": 4}, "N": {"2": 1, "3": 2, "4": 2, "5": 0, "6": 0, "7": 0, "8": 0}, "T": {"2": 0, "3": 0, "4": 2, "5": 4, "6": 0, "7": 0, "8": 0}};
+  const lengthsList = [2, 3, 4, 5, 6, 7, 8];
+  const maxScore = 150;
   const totalTutis = 2;
   
   let currentInput = "";
