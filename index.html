@@ -404,7 +404,7 @@
 <header>
   <div class="title-wrap">
     <h1>Vortabelo</h1>
-    <div class="subtitle">Taga defio - 2027-01-01</div>
+    <div class="subtitle">Taga defio - 2027-01-02</div>
   </div>
   <div class="header-actions">
     <button class="icon-btn" onclick="toggleModal('user-modal')" title="Uzanto">👤</button>
@@ -421,7 +421,7 @@
 <div class="rank-container">
   <div class="rank-meta">
     <span id="user-rank">Novulo</span>
-    <span id="score-text">0 / 137 pt</span>
+    <span id="score-text">0 / 409 pt</span>
   </div>
   <div class="progress-bar">
     <div id="progress-fill" class="progress-fill"></div>
@@ -468,7 +468,7 @@
 
 <div class="section-card">
   <div class="card-title">
-    <span>Trovitaj vortoj (<span id="found-count">0</span>/29)</span>
+    <span>Trovitaj vortoj (<span id="found-count">0</span>/78)</span>
     <button class="action-btn btn-secondary" style="font-size:0.75rem; padding:3px 8px;" onclick="shareResults()">Kopii</button>
   </div>
   <div id="words-list"></div>
@@ -477,7 +477,7 @@
 <div class="section-card">
   <div class="card-title">
     <span>Spuroj & Pangeromoj</span>
-    <span id="tuti-counter" style="font-size:0.8rem; color:var(--primary);">0/1 tutis</span>
+    <span id="tuti-counter" style="font-size:0.8rem; color:var(--primary);">0/4 tutis</span>
   </div>
   <div id="hints-table-container"></div>
 </div>
@@ -523,16 +523,16 @@
 </div>
 
 <script>
-  const gameDate = '2027-01-01';
-  const centerLetter = 'r';
-  let outerLetters = ["f", "i", "a", "n", "l", "t"];
-  const solutions = new Set(["arta", "artan", "fara", "faran", "fari", "filara", "filaran", "frata", "fratan", "fratara", "frataran", "frati", "fratila", "fratilan", "fratina", "fratinan", "ira", "iran", "iri", "litara", "litaran", "tra", "traa", "traan", "trai", "tri", "tria", "trian", "trii"]);
-  const solutionsList = ["arta", "artan", "fara", "faran", "fari", "filara", "filaran", "frata", "fratan", "fratara", "frataran", "frati", "fratila", "fratilan", "fratina", "fratinan", "ira", "iran", "iri", "litara", "litaran", "tra", "traa", "traan", "trai", "tri", "tria", "trian", "trii"];
-  const dict = {"arta": "", "artan": "", "fara": "", "faran": "", "fari": "", "filara": "", "filaran": "", "frata": "", "fratan": "", "fratara": "", "frataran": "", "frati": "", "fratila": "", "fratilan": "", "fratina": "", "fratinan": "", "ira": "", "iran": "", "iri": "", "litara": "", "litaran": "", "tra": "", "traa": "", "traan": "", "trai": "", "tri": "", "tria": "", "trian": "", "trii": ""};
-  const hintsMatrix = {"A": {"3": 0, "4": 1, "5": 1, "6": 0, "7": 0, "8": 0}, "F": {"3": 0, "4": 2, "5": 3, "6": 2, "7": 4, "8": 3}, "I": {"3": 2, "4": 1, "5": 0, "6": 0, "7": 0, "8": 0}, "L": {"3": 0, "4": 0, "5": 0, "6": 1, "7": 1, "8": 0}, "T": {"3": 2, "4": 4, "5": 2, "6": 0, "7": 0, "8": 0}};
-  const lengthsList = [3, 4, 5, 6, 7, 8];
-  const maxScore = 137;
-  const totalTutis = 1;
+  const gameDate = '2027-01-02';
+  const centerLetter = 'm';
+  let outerLetters = ["o", "j", "ĝ", "a", "e", "n"];
+  const solutions = new Set(["ama", "amaj", "amajn", "aman", "ame", "amen", "amo", "amoj", "amoja", "amojaj", "amojajn", "amojan", "amojn", "amon", "jam", "jama", "jamaj", "jamajn", "jaman", "jame", "jamo", "jamoj", "jamojn", "jamon", "maja", "majaj", "majajn", "majan", "maje", "majen", "majo", "majoj", "majojn", "majon", "mamoj", "manoj", "manon", "manĝa", "manĝaj", "manĝajn", "manĝan", "manĝe", "manĝeja", "manĝejaj", "manĝejajn", "manĝejan", "manĝeje", "manĝejen", "manĝejo", "manĝejoj", "manĝejojn", "manĝejon", "manĝen", "manĝo", "manĝoj", "manĝojn", "manĝon", "mem", "mema", "memaj", "memajn", "meman", "meme", "memen", "memo", "memoj", "memojn", "memon", "noma", "nomaj", "nomajn", "noman", "nome", "nomen", "nomo", "nomoj", "nomojn", "nomon"]);
+  const solutionsList = ["ama", "amaj", "amajn", "aman", "ame", "amen", "amo", "amoj", "amoja", "amojaj", "amojajn", "amojan", "amojn", "amon", "jam", "jama", "jamaj", "jamajn", "jaman", "jame", "jamo", "jamoj", "jamojn", "jamon", "maja", "majaj", "majajn", "majan", "maje", "majen", "majo", "majoj", "majojn", "majon", "mamoj", "manoj", "manon", "manĝa", "manĝaj", "manĝajn", "manĝan", "manĝe", "manĝeja", "manĝejaj", "manĝejajn", "manĝejan", "manĝeje", "manĝejen", "manĝejo", "manĝejoj", "manĝejojn", "manĝejon", "manĝen", "manĝo", "manĝoj", "manĝojn", "manĝon", "mem", "mema", "memaj", "memajn", "meman", "meme", "memen", "memo", "memoj", "memojn", "memon", "noma", "nomaj", "nomajn", "noman", "nome", "nomen", "nomo", "nomoj", "nomojn", "nomon"];
+  const dict = {"ama": "", "amaj": "", "amajn": "", "aman": "", "ame": "", "amen": "", "amo": "", "amoj": "", "amoja": "", "amojaj": "", "amojajn": "", "amojan": "", "amojn": "", "amon": "", "jam": "", "jama": "", "jamaj": "", "jamajn": "", "jaman": "", "jame": "", "jamo": "", "jamoj": "", "jamojn": "", "jamon": "", "maja": "", "majaj": "", "majajn": "", "majan": "", "maje": "", "majen": "", "majo": "", "majoj": "", "majojn": "", "majon": "", "mamoj": "", "manoj": "", "manon": "", "manĝa": "", "manĝaj": "", "manĝajn": "", "manĝan": "", "manĝe": "", "manĝeja": "", "manĝejaj": "", "manĝejajn": "", "manĝejan": "", "manĝeje": "", "manĝejen": "", "manĝejo": "", "manĝejoj": "", "manĝejojn": "", "manĝejon": "", "manĝen": "", "manĝo": "", "manĝoj": "", "manĝojn": "", "manĝon": "", "mem": "", "mema": "", "memaj": "", "memajn": "", "meman": "", "meme": "", "memen": "", "memo": "", "memoj": "", "memojn": "", "memon": "", "noma": "", "nomaj": "", "nomajn": "", "noman": "", "nome": "", "nomen": "", "nomo": "", "nomoj": "", "nomojn": "", "nomon": ""};
+  const hintsMatrix = {"A": {"3": 3, "4": 5, "5": 3, "6": 2, "7": 1, "8": 0, "9": 0}, "J": {"3": 1, "4": 3, "5": 4, "6": 2, "7": 0, "8": 0, "9": 0}, "M": {"3": 1, "4": 6, "5": 16, "6": 9, "7": 5, "8": 5, "9": 2}, "N": {"3": 0, "4": 3, "5": 5, "6": 2, "7": 0, "8": 0, "9": 0}};
+  const lengthsList = [3, 4, 5, 6, 7, 8, 9];
+  const maxScore = 409;
+  const totalTutis = 4;
   
   let currentInput = "";
   let foundWords = new Set();
